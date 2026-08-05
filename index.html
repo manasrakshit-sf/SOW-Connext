@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOW05590461 — Connext (J&J) · Deconstructed</title>
+<style>
+  :root{
+    --sf-blue:#0176d3; --sf-navy:#032d60; --ink:#181818; --muted:#5c6670;
+    --line:#e2e6ea; --bg:#f4f6f8; --card:#ffffff;
+    --green:#0b7a4b; --green-bg:#e3f5ec;
+    --red:#b3261e;   --red-bg:#fdeceb;
+    --amber:#8a5a00; --amber-bg:#fff4dc;
+    --purple:#5a2ea6;--purple-bg:#efe9fb;
+    --gray:#4a5560;  --gray-bg:#eef1f4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.55;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+  header.hero{background:linear-gradient(135deg,var(--sf-navy),var(--sf-blue));color:#fff;padding:38px 0 30px}
+  header.hero .wrap{padding-bottom:0}
+  .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;opacity:.85}
+  h1{margin:6px 0 4px;font-size:30px;line-height:1.15}
+  .sub{font-size:16px;opacity:.92;margin:0}
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+  .meta-grid .m{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 13px}
+  .meta-grid .m .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+  .meta-grid .m .v{font-size:16px;font-weight:700;margin-top:2px}
+
+  /* ---- Tabs ---- */
+  .tabbar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);
+          box-shadow:0 2px 6px rgba(0,0,0,.04)}
+  .tabbar-inner{max-width:1080px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto}
+  .tab-btn{appearance:none;border:none;background:none;cursor:pointer;font:inherit;
+           padding:15px 16px;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap;
+           border-bottom:3px solid transparent;transition:.15s}
+  .tab-btn:hover{color:var(--sf-navy);background:#f7fafd}
+  .tab-btn.active{color:var(--sf-blue);border-bottom-color:var(--sf-blue)}
+  .tab-btn .ico{margin-right:6px}
+
+  .panel{display:none;animation:fade .2s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin-top:26px;
+          box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  h2 .badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px}
+  .lead{color:var(--muted);margin:6px 0 18px;font-size:14.5px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--sf-navy)}
+
+  .pill-green{background:var(--green-bg);color:var(--green)}
+  .pill-red{background:var(--red-bg);color:var(--red)}
+  .pill-blue{background:#e5f0fb;color:var(--sf-blue)}
+  .pill-purple{background:var(--purple-bg);color:var(--purple)}
+  .pill-amber{background:var(--amber-bg);color:var(--amber)}
+
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{padding:8px 0 8px 26px;border-bottom:1px solid var(--line);position:relative}
+  ul.clean li:last-child{border-bottom:none}
+  ul.clean li::before{position:absolute;left:2px;top:8px;font-weight:700}
+  ul.yes li::before{content:"✔";color:var(--green)}
+  ul.no li::before{content:"✕";color:var(--red)}
+  ul.dot li::before{content:"•";color:var(--sf-blue);font-size:18px;top:5px}
+  .note{font-size:13px;color:var(--muted)}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}.meta-grid{grid-template-columns:1fr 1fr}}
+
+  .callout{border-left:4px solid var(--sf-blue);background:#f2f8fe;border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0;font-size:14px}
+  .callout.warn{border-color:var(--amber);background:var(--amber-bg)}
+  .callout.deloitte{border-color:var(--purple);background:var(--purple-bg)}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--sf-navy);color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  tbody tr:hover{background:#fafcfe}
+  .r{display:inline-block;min-width:22px;text-align:center;font-weight:700;border-radius:5px;padding:1px 6px;font-size:12px}
+  .r-R{background:var(--red-bg);color:var(--red)}
+  .r-A{background:var(--amber-bg);color:var(--amber)}
+  .r-C{background:#e5f0fb;color:var(--sf-blue)}
+  .r-I{background:var(--green-bg);color:var(--green)}
+
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:6px 0 14px;color:var(--muted)}
+  .legend span b{color:var(--ink)}
+
+  .fee-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .fee-total td{font-weight:700;background:#f2f8fe}
+
+  .tag{display:inline-block;background:var(--gray-bg);color:var(--gray);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+  .conf{background:var(--red-bg);color:var(--red);border:1px solid #f3c9c6;border-radius:8px;padding:8px 12px;font-size:12.5px;font-weight:600;margin-top:26px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Statement of Work · Deconstructed</div>
+    <h1>SOW05590461 — “Connext” Program</h1>
+    <p class="sub">Salesforce Professional Services for Johnson &amp; Johnson Innovative Medicine · Global Life Sciences Cloud (LSC) transformation</p>
+    <div class="meta-grid">
+      <div class="m"><div class="k">Customer</div><div class="v">J&amp;J Services, Inc.</div></div>
+      <div class="m"><div class="k">Provider</div><div class="v">Salesforce (SFDC)</div></div>
+      <div class="m"><div class="k">System Integrator</div><div class="v">Deloitte*</div></div>
+      <div class="m"><div class="k">Duration</div><div class="v">~104 weeks</div></div>
+      <div class="m"><div class="k">Fees Total</div><div class="v">$9.71M</div></div>
+      <div class="m"><div class="k">Total + T&amp;E</div><div class="v">$10.62M</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TAB BAR ============ -->
+<div class="tabbar">
+  <div class="tabbar-inner" role="tablist">
+    <button class="tab-btn active" data-tab="tldr"><span class="ico">🧭</span>TL;DR</button>
+    <button class="tab-btn" data-tab="inscope"><span class="ico">✅</span>In Scope</button>
+    <button class="tab-btn" data-tab="outscope"><span class="ico">🚫</span>Out of Scope</button>
+    <button class="tab-btn" data-tab="sfdc"><span class="ico">🔷</span>Salesforce</button>
+    <button class="tab-btn" data-tab="custpartner"><span class="ico">🟣</span>Customer / Deloitte</button>
+    <button class="tab-btn" data-tab="raci"><span class="ico">📊</span>RACI Highlights</button>
+    <button class="tab-btn" data-tab="commercial"><span class="ico">💰</span>Commercial</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ TL;DR ============ -->
+  <div class="panel active" id="tldr">
+    <section>
+      <h2>🧭 The One-Paragraph Summary</h2>
+      <p class="lead">What this SOW actually buys.</p>
+      <p>Salesforce is engaged as a <strong>strategic advisor and design partner</strong> — <em>not</em> a builder. Its work is
+      <strong>“Expert Services”</strong> (consultation, deemed accepted on delivery, no formal deliverables) plus
+      <strong>design support for the Common Core</strong> across Release 0.5, 0.75, and 1 — a total design effort of
+      <strong>2,650 user story points</strong>. <strong>Customer (J&amp;J) and its System Integrator (Deloitte) own all build, test, deploy,
+      data migration, validation, change management, and training.</strong> The engagement centers on architectural integrity,
+      Salesforce-native design, and release governance under a Customer-led <strong>Global Design Authority</strong>.</p>
+      <div class="callout deloitte">
+        <strong>*Important contractual note:</strong> The RACI names a <em>“Customer’s Partner”</em> (Deloitte). The SOW explicitly states
+        that <strong>any activity assigned to Customer’s Partner is the Customer’s responsibility</strong> under this SOW. Deloitte is not a
+        party to the contract — J&amp;J is accountable for its SI’s work.
+      </div>
+      <div class="callout warn">
+        <strong>Key boundary:</strong> Salesforce is responsible for <strong>Common Core technical design only</strong>.
+        <strong>Regional architecture is explicitly Deloitte’s responsibility</strong> (stated verbatim in the RACI).
+      </div>
+    </section>
+    <div class="conf">🔒 SFDC Proprietary &amp; Confidential — do not distribute outside authorized parties.</div>
+  </div>
+
+  <!-- ============ IN SCOPE ============ -->
+  <div class="panel" id="inscope">
+    <section>
+      <h2>✅ In Scope <span class="badge pill-green">What Salesforce delivers</span></h2>
+      <p class="lead">Three consultative service pillars — all advisory / design, no build.</p>
+
+      <h3>1 · Architectural Review &amp; Oversight (Expert Services)</h3>
+      <ul class="clean yes">
+        <li>Support the <strong>Global Design Authority</strong> as an escalation point for complex designs &amp; product alignment; assess release readiness against the Salesforce roadmap.</li>
+        <li>Provide expert architectural guidance &amp; technical best practices for the program.</li>
+        <li>Advise on data &amp; integration: review the LSC migration strategy, recommend a governance model, suggest integration patterns/standards, oversee legacy-to-LSC synchronization, and advise on data quality management.</li>
+        <li>Support definition of the program governance model; collaborate on technical designs.</li>
+        <li>Support Salesforce <strong>Environment Strategy</strong> and design.</li>
+        <li>Collaborate on the overall <strong>security architecture</strong> for the program &amp; platform.</li>
+        <li>Cross-stream gap analysis; best-practice guidance on the Application.</li>
+      </ul>
+
+      <h3>2 · Release Management Activities</h3>
+      <ul class="clean yes">
+        <li><strong>End-to-end release oversight</strong> — support dev, versioning, CI/CD pipeline management, and publishing.</li>
+        <li><strong>Core package oversight</strong> — package reviews &amp; merge-readiness evaluation.</li>
+        <li>Help establish a <strong>consistent release cadence</strong> and communication strategy.</li>
+      </ul>
+
+      <h3>3 · Support for Design Workstreams — <span class="tag">2,650 story points</span></h3>
+      <p class="note">Design support (per the RACI) for the Customer’s build teams across three releases:</p>
+      <table>
+        <thead><tr><th style="width:130px">Release</th><th>Targeted Capabilities</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Release 0.5</strong></td>
+            <td><em>Foundational:</em> Account &amp; Contact (HCO/HCP profiling, addresses, search, DCR), Product Plans (catalog, territory alignment, restrictions), Territory Management. &nbsp;<em>Commercial:</em> Call Planning &amp; Execution (visit mgmt, voice visit pilot, lists, TOT, objectives), Messages &amp; Objectives, Content (eDetailing, key messages).</td>
+          </tr>
+          <tr>
+            <td><strong>Release 0.75</strong></td>
+            <td><em>Commercial:</em> Call Planning (scheduling, remote engagement, field messaging, timeline), Insights (Next Best Customer / Message, Visit-HCO/HCP assoc.), Affinities (engagement insights).</td>
+          </tr>
+          <tr>
+            <td><strong>Release 1</strong></td>
+            <td><em>Foundational:</em> Agentforce summarization, admin utilities, consent, privacy, C360 timeline. &nbsp;<em>Commercial:</em> Call planning (pre-visit, routines, cycle plans, quick visit), execution (web console, HCP signature, Twilio/MS Teams, offline reporting, Next Best Action), content (rich content, content API, personalized eDetailing, segmentation &amp; targeting). &nbsp;<em>Medical:</em> Call planning (scheduling, pre-visit, visit mgmt, field messaging, smart content search).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Governance participation</h3>
+      <ul class="clean yes">
+        <li>Advise on a multi-tier <strong>Customer-led governance model</strong> (program execution → decision boards → operating committee → executive steering).</li>
+        <li>Staff &amp; participate in a <strong>monthly Steering Committee</strong> and weekly status meetings.</li>
+        <li>Advisory input on risk/issue management, data governance, program planning, compliance &amp; security, performance monitoring, and governance forums.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ============ OUT OF SCOPE ============ -->
+  <div class="panel" id="outscope">
+    <section>
+      <h2>🚫 Out of Scope <span class="badge pill-red">Explicitly excluded (§2.6.5)</span></h2>
+      <p class="lead">“Any work not specified in this SOW is out of scope, including but not limited to…”</p>
+      <div class="cols">
+        <ul class="clean no">
+          <li><strong>Change Management</strong>, incl. human-centered change</li>
+          <li><strong>Data classification &amp; residency strategy</strong> (Customer’s responsibility)</li>
+          <li>Primary responsibility for project outputs</li>
+          <li><strong>Overall program management</strong>, project &amp; resource planning</li>
+          <li>Organizational Design / Redesign</li>
+          <li>Business Process re-engineering</li>
+          <li><strong>Execution of legacy data migration</strong></li>
+          <li>Legacy data cleansing, de-duplication &amp; migration</li>
+        </ul>
+        <ul class="clean no">
+          <li><strong>Training</strong> &amp; any product enablement / education</li>
+          <li>Management of Customer or SI resources</li>
+          <li><strong>Non-functional requirements</strong> (security compliance, accessibility, regulatory certifications)</li>
+          <li><strong>Code Reviews and Certification</strong></li>
+          <li>Build &amp; testing <em>outside</em> the Agentic workstream</li>
+          <li>Ongoing support, maintenance &amp; future enhancements</li>
+          <li><strong>Data integration</strong></li>
+          <li><strong>Any region / local-specific activity</strong> — requirements, design, build, test, deploy (SFDC only advises on alignment via the Global Design Authority)</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ SFDC ============ -->
+  <div class="panel" id="sfdc">
+    <section>
+      <h2>🔷 Salesforce (SFDC) Responsibility <span class="badge pill-blue">Advisor role</span></h2>
+      <p class="lead">Where Salesforce is <strong>Responsible (R)</strong> or <strong>Accountable (A)</strong> in the RACI — almost entirely <em>“advise”</em> activities on Salesforce-native &amp; Common Core matters.</p>
+
+      <h3>Salesforce is Accountable (A / R/A) for:</h3>
+      <ul class="clean dot">
+        <li>Advise on <strong>Global Salesforce roadmap alignment &amp; feature GA timing</strong> <span class="r r-A">R/A</span></li>
+        <li>Advise on <strong>Salesforce Product Roadmap release impact</strong> <span class="r r-A">R/A</span></li>
+      </ul>
+
+      <h3>Salesforce is Responsible (R) for advising on:</h3>
+      <div class="cols">
+        <ul class="clean dot">
+          <li>Technical design (TDOR)</li>
+          <li>Authentication / authorization of technical design</li>
+          <li><strong>Common Core</strong> end-to-end technical architecture design &amp; documentation</li>
+          <li>Salesforce-native platform design (LSC objects, sharing model, security)</li>
+          <li>Global &amp; Regional <strong>Data Cloud</strong> native architecture</li>
+          <li>Global &amp; Regional <strong>Agentforce</strong> native architecture</li>
+          <li>Salesforce edition / license / org strategy</li>
+          <li>Common Core Design Council charter</li>
+        </ul>
+        <ul class="clean dot">
+          <li>Global platform design</li>
+          <li>Security architecture strategy (LSC, Data Cloud, Agentforce)</li>
+          <li>Identity &amp; access management design (SSO, MFA, role/profile/permission sets)</li>
+          <li>Native integration architecture patterns catalog</li>
+          <li>Solution design per Common Core capability (per product pillar)</li>
+          <li>Data residency &amp; multi-org architecture</li>
+          <li>Architecture Decision Records (ADR) authoring &amp; maintenance</li>
+          <li>Pre-work &amp; demo pre-configuration <span class="note">(shared R with Partner)</span></li>
+        </ul>
+      </div>
+      <div class="callout">
+        <strong>Nature of the role:</strong> Consultation-based Expert Services — <em>no deliverables</em>, deemed accepted on delivery.
+        Salesforce provides proficiency on the Application only, works virtually, during normal business hours, and does <strong>not</strong>
+        perform general technical support.
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ CUSTOMER / DELOITTE ============ -->
+  <div class="panel" id="custpartner">
+    <section>
+      <h2>🟣 Customer &amp; Deloitte (SI) Responsibility <span class="badge pill-purple">Owns delivery</span></h2>
+      <p class="lead">J&amp;J is accountable for the program; Deloitte (as “Customer’s Partner”) executes build/test/deploy — but contractually those are <strong>Customer</strong> obligations.</p>
+
+      <h3>Customer (J&amp;J) is Accountable / owns:</h3>
+      <ul class="clean dot">
+        <li><strong>Overall governance &amp; program management</strong> — J&amp;J retains ultimate responsibility; SFDC only advises.</li>
+        <li>Process transformation, documentation, requirements &amp; mutually-agreed User Stories.</li>
+        <li>All <strong>build, SIT, UAT, and deployment</strong> of the designs SFDC provides.</li>
+        <li>Security &amp; compliance standards; all internal approvals (Compliance, Security, Legal).</li>
+        <li><strong>Change management &amp; training</strong> (dedicated OCM Lead and Training Lead).</li>
+        <li>Data quality, cleansing, transformation, de-duplication &amp; migration; data classification/residency.</li>
+        <li>Providing SSO (SAML), middleware/ETL tools, environments, infrastructure &amp; timely access.</li>
+        <li>Staffing: Executive Sponsor, Project Manager, Product Owner, Business SMEs, Functional Lead, IT/Tech Lead, OCM Lead, Training Lead.</li>
+      </ul>
+
+      <h3>Deloitte / SI (“Customer’s Partner”) is Responsible for:</h3>
+      <div class="cols">
+        <ul class="clean dot">
+          <li><strong>Regional architecture</strong> (explicitly Deloitte, not SFDC)</li>
+          <li>Stand up the <strong>PDO</strong> as central delivery engine</li>
+          <li>Platform Foundation implementation (global data model, SSO, DevOps pipeline, backup/restore, integration services)</li>
+          <li>Functional <strong>Common Core builds V1.0–V6.0</strong> (sprint-based against approved stories)</li>
+          <li>Platform Events, native LSC APIs, Data Cloud zero-copy connectors</li>
+          <li>Zero-copy connectors to regional data layers (ODP, Ensemble, JIA, iDiscovery)</li>
+          <li>iPaaS integrations, middleware orchestration, batch interfaces</li>
+        </ul>
+        <ul class="clean dot">
+          <li>Regional configuration, integration &amp; localization packs</li>
+          <li><strong>Content migration</strong> Veeva → LSC; master data migration from Veeva CRM</li>
+          <li>Test execution (SIT / Regression / E2E / UAT); Integration &amp; Unit testing reports</li>
+          <li><strong>Execute releases to production</strong>; go-live cutover, data verification, smoke testing</li>
+          <li>Hypercare, incident response, knowledge transfer, reverse shadow</li>
+          <li>Change &amp; comms strategy, super-user / change-champion networks, training delivery</li>
+          <li>Custom code governance &amp; <strong>90/10 OOTB enforcement</strong>; reusable component catalog</li>
+        </ul>
+      </div>
+
+      <h3>Customer Technology is Accountable for (governance of):</h3>
+      <ul class="clean dot">
+        <li>DevOps &amp; CI/CD pipeline standards; release management process &amp; execution.</li>
+        <li><strong>Validation</strong> (VMP, IQ/OQ/PQ, AFU, change control for validated systems) &amp; maintaining validation state through Salesforce seasonal releases.</li>
+        <li><strong>Penetration testing</strong>, compliance framework mapping (SOX, HIPAA, GxP), periodic compliance reviews.</li>
+        <li>Privacy Impact Assessments (global + per region: GDPR, LGPD, PIPL, etc.).</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ============ RACI ============ -->
+  <div class="panel" id="raci">
+    <section>
+      <h2>📊 RACI — Key Splits at a Glance</h2>
+      <p class="lead">Selected high-signal rows. The full matrix spans pages 3–8.</p>
+      <div class="legend">
+        <span><span class="r r-R">R</span> <b>Responsible</b> — does the work</span>
+        <span><span class="r r-A">A</span> <b>Accountable</b> — owns the outcome</span>
+        <span><span class="r r-C">C</span> <b>Consulted</b> — two-way input</span>
+        <span><span class="r r-I">I</span> <b>Informed</b> — one-way updates</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Activity</th>
+            <th style="width:90px">Cust. Biz</th>
+            <th style="width:90px">Cust. Tech</th>
+            <th style="width:110px">Partner (Deloitte)</th>
+            <th style="width:80px">SFDC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Program / executive governance forums</td><td><span class="r r-A">A</span></td><td><span class="r r-C">C</span></td><td><span class="r r-R">R</span></td><td><span class="r r-C">C</span></td></tr>
+          <tr><td>Initial solution design &amp; prototype config</td><td><span class="r r-A">A</span></td><td><span class="r r-C">C</span></td><td><span class="r r-R">R</span></td><td><span class="r r-C">C</span></td></tr>
+          <tr><td>Advise technical design (TDOR)</td><td><span class="r r-C">C</span></td><td><span class="r r-A">A</span></td><td><span class="r r-C">C</span></td><td><span class="r r-R">R</span></td></tr>
+          <tr><td>Common Core E2E technical architecture <span class="note">(regional = Deloitte)</span></td><td><span class="r r-I">I</span></td><td><span class="r r-A">A</span></td><td><span class="r r-C">C</span></td><td><span class="r r-R">R</span></td></tr>
+          <tr><td>Salesforce-native platform design (LSC)</td><td><span class="r r-C">C</span></td><td><span class="r r-A">A</span></td><td><span class="r r-C">C</span></td><td><span class="r r-R">R</span></td></tr>
+          <tr><td>Salesforce roadmap alignment &amp; GA timing</td><td><span class="r r-I">I</span></td><td><span class="r r-C">C</span></td><td><span class="r r-I">I</span></td><td><span class="r r-A">R/A</span></td></tr>
+          <tr><td>DevOps &amp; CI/CD pipeline standards</td><td><span class="r r-I">I</span></td><td><span class="r r-A">R/A</span></td><td><span class="r r-C">C</span></td><td><span class="r r-C">C</span></td></tr>
+          <tr><td>Functional Common Core builds V1.0–V6.0</td><td><span class="r r-C">C</span></td><td><span class="r r-A">A</span></td><td><span class="r r-R">R</span></td><td><span class="r r-C">C</span></td></tr>
+          <tr><td>Content &amp; master data migration (Veeva → LSC)</td><td><span class="r r-C">C</span></td><td><span class="r r-A">A</span></td><td><span class="r r-R">R</span></td><td><span class="r r-I">I</span></td></tr>
+          <tr><td>Execute releases to production</td><td><span class="r r-I">I</span></td><td><span class="r r-A">A</span></td><td><span class="r r-R">R</span></td><td><span class="r r-I">I</span></td></tr>
+          <tr><td>Validation (VMP, IQ/OQ/PQ, AFU)</td><td><span class="r r-C">C</span></td><td><span class="r r-A">R/A</span></td><td><span class="r r-C">C</span></td><td><span class="r r-I">I</span></td></tr>
+          <tr><td>Penetration testing (pre-go-live)</td><td><span class="r r-I">I</span></td><td><span class="r r-A">R/A</span></td><td><span class="r r-C">C</span></td><td><span class="r r-I">I</span></td></tr>
+          <tr><td>Privacy Impact Assessment (per region)</td><td><span class="r r-R">R</span></td><td><span class="r r-A">A</span></td><td><span class="r r-I">I</span></td><td><span class="r r-I">I</span></td></tr>
+          <tr><td>Training strategy &amp; delivery</td><td><span class="r r-A">A</span></td><td><span class="r r-C">C</span></td><td><span class="r r-R">R</span></td><td><span class="r r-I">I</span></td></tr>
+          <tr><td>Hypercare &amp; knowledge transfer</td><td><span class="r r-I">I</span></td><td><span class="r r-A">A</span></td><td><span class="r r-R">R</span></td><td><span class="r r-C">C</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:12px">Pattern: <strong>SFDC = C/R on advisory &amp; native-Salesforce design</strong>; <strong>Customer Tech = A on the technical program</strong>; <strong>Deloitte = R on execution</strong>; <strong>Customer Biz = A on business/governance</strong>.</p>
+    </section>
+  </div>
+
+  <!-- ============ COMMERCIAL ============ -->
+  <div class="panel" id="commercial">
+    <section>
+      <h2>💰 Commercial &amp; Schedule</h2>
+      <div class="cols">
+        <div>
+          <h3>Fee Schedule (fixed fee, time-based)</h3>
+          <table class="fee-table">
+            <thead><tr><th>Est. Date</th><th>Fee</th></tr></thead>
+            <tbody>
+              <tr><td>Sep 12, 2026</td><td>$1,165,101.83</td></tr>
+              <tr><td>Dec 12, 2026</td><td>$1,165,101.83</td></tr>
+              <tr><td>Mar 13, 2027</td><td>$1,165,101.83</td></tr>
+              <tr><td>Jun 19, 2027</td><td>$1,165,101.83</td></tr>
+              <tr><td>Sep 18, 2027</td><td>$1,165,101.83</td></tr>
+              <tr><td>Dec 18, 2027</td><td>$1,165,101.83</td></tr>
+              <tr><td>Mar 18, 2028</td><td>$1,165,101.83</td></tr>
+              <tr><td>Jun 17, 2028</td><td>$1,165,101.83</td></tr>
+              <tr><td>Jul 15, 2028</td><td>$388,367.25</td></tr>
+              <tr class="fee-total"><td>Fees Total</td><td>$9,709,181.89</td></tr>
+              <tr><td>Estimated T&amp;E</td><td>$915,000.00</td></tr>
+              <tr class="fee-total"><td>Estimated Total</td><td>$10,624,181.89</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Key Terms</h3>
+          <ul class="clean dot">
+            <li><strong>Duration:</strong> ~104 weeks; starts ~2–4 weeks after execution.</li>
+            <li><strong>Sign-by deadline:</strong> May 31, 2026 — must be co-executed with SOW#05611167.</li>
+            <li><strong>Master Agreement:</strong> PSA dated April 28, 2016.</li>
+            <li><strong>Structure:</strong> Fixed fee; monthly invoicing; PO required.</li>
+            <li><strong>T&amp;E:</strong> Billed separately, needs written pre-approval.</li>
+            <li><strong>Delivery:</strong> Virtual by default; normal business hours.</li>
+            <li><strong>Subcontractors:</strong> Need Customer written consent.</li>
+            <li><strong>Termination:</strong> Not terminable for convenience — for cause only.</li>
+            <li><strong>Change control:</strong> Formal Change Order required for any scope/schedule/fee change.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Generated from SOW05590461 (14 pages) · For internal review only · Not a substitute for the executed contract.
+  </footer>
+
+</div>
+
+<script>
+  const btns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  btns.forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.tab;
+    btns.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p => p.classList.toggle('active', p.id === id));
+    window.scrollTo({top: 0, behavior: 'instant'});
+  }));
+</script>
+</body>
+</html>
